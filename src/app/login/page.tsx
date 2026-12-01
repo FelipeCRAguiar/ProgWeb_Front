@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import axios from "axios";
 import { AuthForm } from "../components/AuthForm";
 import { FieldConfig } from "../components/FormBuilder";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function LoginPage() {
+  const { signIn } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
@@ -29,13 +32,19 @@ export default function LoginPage() {
     setIsLoading(true);
     setApiError(null);
 
-    // Simulação temporária até conectarmos com a API do grupo
-    setTimeout(() => {
-      console.log("Dados de login enviados:", dados);
+    try {
+      await signIn({ email: dados.email, password: dados.password });
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const mensagem =
+          error.response?.data?.message || "E-mail ou senha inválidos.";
+        setApiError(Array.isArray(mensagem) ? mensagem[0] : mensagem);
+      } else {
+        setApiError("Erro inesperado ao tentar entrar.");
+      }
+    } finally {
       setIsLoading(false);
-      // Descomente a linha abaixo se quiser testar o alerta de erro da API:
-      // setApiError("E-mail ou senha inválidos.");
-    }, 1000);
+    }
   }
 
   return (
