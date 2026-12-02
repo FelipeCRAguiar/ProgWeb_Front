@@ -33,7 +33,7 @@ export default function PetnagensList({
             whileTap={{ scale: 0.85 }}
             transition={{ duration: 0.5 }}>
             <Link
-              href={`/petnagem/${pet.id}`}
+              href={`/petnagens/${pet.id}`}
               className="pointer-events-auto flex h-fit w-fit cursor-pointer items-end justify-center">
               <PetPicture
                 pet={pet}
