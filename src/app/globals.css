@@ -65,3 +65,8 @@
     font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   }
 }
+@layer utilities {
+  .bg-parte1-petnagens {
+    background-image: radial-gradient(circle at center, #2A095A 0%, #1B033C 100%);
+  }
+}
