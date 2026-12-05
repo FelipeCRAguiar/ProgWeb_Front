@@ -18,12 +18,14 @@ interface PetPictureProps{
   className?: string;
 }
 export default function PetPicture({pet, className=""}: PetPictureProps){
-  const imageSrc= petsImageByCapeColor[pet.capeColor.trim().toLowerCase()] ?? ImageCao;
+  const normalizedCape= pet.capeColor.trim().toLowerCase();
+  const imageSrc= petsImageByCapeColor[normalizedCape]??ImageCao;
+  const coelhoClass= normalizedCape==="amarela"?"scale-86 origin-bottom" : "";
   return(
     <Image
       src={imageSrc}
       alt={pet.name}
-      className={className}
+      className={`${className}${coelhoClass}`.trim()}
       priority/>
   );
 }
