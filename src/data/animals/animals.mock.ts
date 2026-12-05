@@ -7,3 +7,24 @@ export interface Animal {
   }
   animalImage: { imageUrl: string }[]
 }
+
+export const animaisMock: Animal[] = [
+  {
+    id: 1,
+    name: 'Rex',
+    race: { size: 'MEDIO', species: { name: 'Cão' } },
+    animalImage: [{ imageUrl: '/img/PetHero/SFCao.png' }],
+  },
+  {
+    id: 2,
+    name: 'Mia',
+    race: { size: 'MEDIO', species: { name: 'Gato' } },
+    animalImage: [{ imageUrl: '/img/PetHero/SFGato.png' }],
+  },
+  {
+    id: 3,
+    name: 'Thor',
+    race: { size: 'GRANDE', species: { name: 'Cão' } },
+    animalImage: [{ imageUrl: '/img/PetHero/SFCao.png' }],
+  },
+]
