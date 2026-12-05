@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import axios from "axios";
-import { AuthForm } from "../components/AuthForm";
-import { FieldConfig } from "../components/FormBuilder";
-import { useAuth } from "../contexts/AuthContext";
+import { AuthForm } from "@/components/AuthForm";
+import { FieldConfig } from "@/components/FormBuilder";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function LoginPage() {
   const { signIn } = useAuth();
