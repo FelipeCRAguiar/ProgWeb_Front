@@ -1,7 +1,54 @@
+<<<<<<< HEAD
+export interface Petnagem {
+  id: "porquinho" | "gato" | "cao" | "hamster" | "coelho";
+  name: string;
+  capeColor: string;
+  heightClass: string;
+  offsetClass?: string;
+}
+export const PETNAGENS_CONFIG: Petnagem[] = [
+  {
+    id: "porquinho",
+    name: "Porquinho-da-Índia",
+    capeColor: "Verde",
+    heightClass: "h-[14.5vw] min-[1920px]:h-[280px]",
+    offsetClass: "scale-80 origin-bottom",
+  },
+  {
+    id: "gato",
+    name: "Gato",
+    capeColor: "Azul",
+    heightClass: "h-[15.5vw] min-[1920px]:h-[300px]",
+    offsetClass: "scale-92 origin-bottom",
+  },
+  {
+    id: "cao",
+    name: "Cão",
+    capeColor: "Vermelha",
+    heightClass: "h-[33vw] min-[1920px]:h-[630px]",
+    offsetClass: "scale-110 origin-bottom",
+  },
+  {
+    id: "hamster",
+    name: "Hamster",
+    capeColor: "Rosa",
+    heightClass: "h-[13.5vw] min-[1920px]:h-[260px]",
+    offsetClass: "scale-90 origin-bottom translate-y-2 md:translate-y-4",
+  },
+  {
+    id: "coelho",
+    name: "Coelho",
+    capeColor: "Amarela",
+    heightClass: "!h-[8vw] min-[1920px]:!h-[155px]",
+    offsetClass: "scale-82 origin-bottom",
+  },
+];
+=======
 import {api} from "@/services/api";
 
 export interface Petnagem{
   name: string;
+  age?: number | null;
   capeColor: string;
   heightClass: string;
   offsetClass?: string;
@@ -11,6 +58,7 @@ export interface Petnagem{
 interface ApiAnimal{
   id: number;
   name: string;
+  age?: number | null;
 }
 const PET_VISUAL_BY_ANIMAL_ID: Record<number,Omit<Petnagem,"name">>={
   1:{
@@ -18,14 +66,14 @@ const PET_VISUAL_BY_ANIMAL_ID: Record<number,Omit<Petnagem,"name">>={
     heightClass: "h-[33vw] min-[1920px]:h-[630px]",
     offsetClass: "scale-110 origin-bottom",
     superpower: "Escavação Dimensional",
-    powerDescription: "Ao cavar um buraco no chão, ela abre túneis subterrâneos instantâneos para escapar de armadilhas, esconder itens importantes ou viajar rápido por debaixo da terra.",
+    powerDescription: "Cria túneis instantâneos para fuga, transporte rápido e esconderijo subterrâneo.",
   },
   2:{
     capeColor: "Rosa",
     heightClass: "h-[13.5vw] min-[1920px]:h-[260px]",
     offsetClass: "scale-90 origin-bottom translate-y-2 md:translate-y-4",
     superpower: "Bochechas de Buraco Negro",
-    powerDescription: "Ele consegue guardar objetos de qualquer tamanho dentro das bochechas e cuspir tudo de volta na hora certa com velocidade de canhão.",
+    powerDescription: "Armazena objetos de qualquer tamanho nas bochechas e os dispara com velocidade de canhão.",
   },
   3:{
     capeColor: "Verde",
@@ -45,8 +93,8 @@ const PET_VISUAL_BY_ANIMAL_ID: Record<number,Omit<Petnagem,"name">>={
     capeColor: "Azul",
     heightClass: "h-[15.5vw] min-[1920px]:h-[300px]",
     offsetClass: "scale-92 origin-bottom",
-    superpower: "Hipnose do Ronronar",
-    powerDescription: "A frequência vibracional do ronronar dele altera a gravidade ao redor.",
+    superpower: "Salto das Sombras",
+    powerDescription: "Desaparece nas sombras e reaparece em qualquer ponto alto sem fazer barulho.",
   },
 };
 const PET_ORDER: Record<string,number>={
@@ -68,8 +116,12 @@ export async function fetchPetnagensFromApi(): Promise<Petnagem[]>{
   return (animals)
     .map((animal)=>{
       const preset= PET_VISUAL_BY_ANIMAL_ID[animal.id];
+      if(!preset){
+        return null;
+      }
       return{
         name: animal.name,
+        age: animal.age,
         capeColor: preset.capeColor,
         heightClass: preset.heightClass,
         offsetClass: preset.offsetClass,
@@ -77,9 +129,11 @@ export async function fetchPetnagensFromApi(): Promise<Petnagem[]>{
         powerDescription: preset.powerDescription,
       };
     })
+    .filter((item): item is NonNullable<typeof item>=> item !== null)
     .sort((a,b)=>{
       const orderA= PET_ORDER[a.capeColor.trim().toLowerCase()]??99;
       const orderB= PET_ORDER[b.capeColor.trim().toLowerCase()]??99;
       return orderA-orderB;
     });
 }
+>>>>>>> 82a7d1da40c2d514d0cab448e3d5374546ad49f7
