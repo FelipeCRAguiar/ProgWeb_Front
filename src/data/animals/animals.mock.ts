@@ -27,4 +27,22 @@ export const animaisMock: Animal[] = [
     race: { size: 'GRANDE', species: { name: 'Cão' } },
     animalImage: [{ imageUrl: '/img/PetHero/SFCao.png' }],
   },
+    {
+    id: 4,
+    name: 'Bob',
+    race: { size: 'PEQUENO', species: { name: 'Cão' } },
+    animalImage: [{ imageUrl: '/img/PetHero/SFCao.png' }],
+  },
+  {
+    id: 5,
+    name: 'Bolinha',
+    race: { size: 'MEDIO', species: { name: 'Cão' } },
+    animalImage: [],
+  },
+  {
+    id: 6,
+    name: 'Luna',
+    race: { size: 'MEDIO', species: { name: 'Gato' } },
+    animalImage: [{ imageUrl: '/img/PetHero/SFGato.png' }],
+  },
 ]
