@@ -1,4 +1,5 @@
-import { animaisMock } from '@/data/animals/animals.mock'
+import { animaisMock } from "@/data/animals/animals.mock";
+import { AnimalCard } from "@/components/animals/AnimalCard";
 
 export default function AnimaisPage() {
   return (
@@ -9,15 +10,13 @@ export default function AnimaisPage() {
       <ul className="mt-6 flex flex-wrap gap-4">
         {animaisMock.map((animal) => (
           <li key={animal.id}>
-            <img
-              src={animal.animalImage[0]?.imageUrl}
-              alt={animal.name}
-              className="h-32 w-32 object-contain"
+            <AnimalCard
+              nome={animal.name}
+              imagem={animal.animalImage[0]?.imageUrl}
             />
-            <p>{animal.name}</p>
           </li>
         ))}
       </ul>
     </main>
-  )
+  );
 }
