@@ -72,3 +72,9 @@
     background-image: radial-gradient(circle at center, #2A095A 0%, #1B033C 100%);
   }
 }
+
+@layer components{
+  .nav-glass{
+    @apply border border-border/55 bg-brand-soft/85 text-on-brand shadow-lg backdrop-blur-md;
+  }
+}
