@@ -27,6 +27,14 @@ export default function PetnagensList(){
   }
   return(
     <div className="relative flex w-fit max-w-full flex-col items-center justify-center">
+      <motion.p
+        className="relative z-10 mb-6 select-none text-center text-sm font-semibold uppercase tracking-[0.25em] text-[#C4A7E7] drop-shadow-[0_2px_10px_rgba(188,151,249,0.35)] sm:text-base md:mb-8 md:text-lg"
+        initial={{opacity: 0, y: 8}}
+        animate={{opacity: 1, y: 0}}
+        transition={{delay: 0.2, duration: 1}}>
+        Nossos patrulhadores
+      </motion.p>
+      <div className="relative flex w-fit max-w-full flex-col items-center justify-center">
       <motion.h1
         className="relative z-10 m-0 select-none whitespace-nowrap font-display text-[15vw] font-black uppercase leading-[0.85] tracking-[-0.02em] text-primary-contrast min-[1920px]:text-[18rem]"
         initial={{opacity: 0}}
@@ -44,8 +52,8 @@ export default function PetnagensList(){
           return(
             <motion.div
               key={pet.name}
-              className={`relative flex min-w-0 flex-1 items-end justify-center ${pet.heightClass} ${pet.offsetClass ?? ""}`}
-              whileHover={{scale: 1.2, zIndex: 30}}
+              className={`relative flex min-w-0 flex-1 items-end justify-center hover:z-30 ${pet.heightClass} ${pet.offsetClass ?? ""}`}
+              whileHover={{scale: 1.2}}
               whileTap={{scale: 0.85}}
               transition={{duration: 0.5}}>
               <Link
@@ -59,6 +67,7 @@ export default function PetnagensList(){
           );
         })}
       </motion.section>
+      </div>
     </div>
   );
 }
