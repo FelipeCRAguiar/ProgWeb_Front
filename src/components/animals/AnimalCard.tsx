@@ -1,13 +1,13 @@
-interface AnimalCardProps {
-  name: string
-  imageUrl?: string
-}
+type AnimalCardProps = {
+  nome: string;
+  imagem?: string;
+};
 
-export default function AnimalCard({ name, imageUrl }: AnimalCardProps) {
+export function AnimalCard({ nome, imagem }: AnimalCardProps) {
   return (
-    <div className="flex flex-col items-center rounded-xl border border-border bg-paper p-4">
-      <img src={imageUrl} alt={name} className="h-32 w-32 object-contain" />
-      <p className="mt-2 font-semibold">{name}</p>
+    <div className="rounded bg-white p-4 text-center">
+      <img src={imagem} alt={nome} className="h-32 w-32 object-contain" />
+      <h2 className="font-bold">{nome}</h2>
     </div>
-  )
+  );
 }
