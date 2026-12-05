@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormBuilder, FieldConfig } from "./FormBuilder";
+import { FormBuilder, FieldConfig } from "@/components/FormBuilder";
 
 interface AuthFormProps {
   titulo: string;
