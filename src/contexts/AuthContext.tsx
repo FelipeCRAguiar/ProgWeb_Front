@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { authService, LoginPayload, RegisterPayload } from "../services/authService";
+import { authService, LoginPayload, RegisterPayload } from "@/services/authService";
 
 interface AuthContextType {
   token: string | null;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PasswordInput } from "./PasswordInput";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export interface FieldConfig {
   name: string;
