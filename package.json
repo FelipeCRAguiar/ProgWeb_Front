@@ -9,7 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+<<<<<<< HEAD
     "framer-motion": "^14.14.0",
+=======
+    "axios": "^1.22.0",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.88.0",
+>>>>>>> 82a7d1da40c2d514d0cab448e3d5374546ad49f7
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
