@@ -90,3 +90,4 @@ export async function fetchPetnagensFromApi(): Promise<Petnagem[]>{
       return orderA-orderB;
     });
 }
+ main
