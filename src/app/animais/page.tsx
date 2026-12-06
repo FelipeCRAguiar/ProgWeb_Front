@@ -1,20 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { animaisMock } from "@/data/animals/animals.mock";
-import { mapearAnimal } from "@/data/animals/animals.mapper";
+import { useAnimais } from "@/hooks/useAnimais";
 import { AnimalGrid } from "@/components/animals/AnimalGrid";
 import { FilterBar } from "@/components/animals/FilterBar";
 
 const animaisPorPagina = 4;
 
 export default function AnimaisPage() {
+  const { dados: todosAnimais, carregando, erro } = useAnimais();
   const [busca, setBusca] = useState("");
   const [mostrarSugestoes, setMostrarSugestoes] = useState(false);
   const [porte, setPorte] = useState("");
   const [pagina, setPagina] = useState(1);
-
-  const todosAnimais = animaisMock.map((animal) => mapearAnimal(animal));
 
   const animais = todosAnimais.filter((animal) => {
     const nomeCombina = animal.nome.toLowerCase().includes(busca.toLowerCase());
@@ -59,12 +57,18 @@ export default function AnimaisPage() {
         onFiltrar={filtrar}
       />
 
-      <AnimalGrid
-        animais={animaisDaPagina}
-        pagina={pagina}
-        totalPaginas={totalPaginas}
-        onMudarPagina={setPagina}
-      />
+      {carregando && <p className="mt-6">Carregando...</p>}
+
+      {erro && <p className="mt-6 text-error">{erro}</p>}
+
+      {!carregando && !erro && (
+        <AnimalGrid
+          animais={animaisDaPagina}
+          pagina={pagina}
+          totalPaginas={totalPaginas}
+          onMudarPagina={setPagina}
+        />
+      )}
     </main>
   );
 }
