@@ -4,9 +4,7 @@ import { useState } from "react";
 import { animaisMock } from "@/data/animals/animals.mock";
 import { mapearAnimal } from "@/data/animals/animals.mapper";
 import { AnimalGrid } from "@/components/animals/AnimalGrid";
-import { SearchInput } from "@/components/animals/SearchInput";
-import { SuggestionList } from "@/components/animals/SuggestionList";
-import { FilterButton } from "@/components/animals/FilterButton";
+import { FilterBar } from "@/components/animals/FilterBar";
 
 export default function AnimaisPage() {
   const [busca, setBusca] = useState("");
@@ -38,15 +36,14 @@ export default function AnimaisPage() {
       <h1 className="text-3xl font-bold text-primary">Animais</h1>
       <p className="text-text-muted">Encontre seu novo amigo</p>
 
-      <div className="mt-6 flex gap-2">
-        <div className="flex-1">
-          <SearchInput valor={busca} onBuscar={buscar} />
-          {mostrarSugestoes && (
-            <SuggestionList sugestoes={sugestoes} onSelecionar={selecionar} />
-          )}
-        </div>
-        <FilterButton onFiltrar={setPorte} />
-      </div>
+      <FilterBar
+        busca={busca}
+        sugestoes={sugestoes}
+        mostrarSugestoes={mostrarSugestoes}
+        onBuscar={buscar}
+        onSelecionar={selecionar}
+        onFiltrar={setPorte}
+      />
 
       <AnimalGrid animais={animais} />
     </main>
