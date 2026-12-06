@@ -5,6 +5,7 @@ import Cartao from '@/components/ui/Cartao';
 import InfoUsuario from '@/components/usuario/InfoUsuario';
 import { usuarioTeste } from '@/auth/testUsuario';
 import FormUsuario from '@/components/usuario/FormUsuario';
+import BotoesUsuario from '@/components/usuario/BotoesUsuario';
 
 
 export default function PaginaUsuario() {
@@ -27,7 +28,8 @@ export default function PaginaUsuario() {
       ) : (
         <InfoUsuario usuario={usuario} aoEditar={() => setEditando(true)} />
       )}
-      
+
+      <BotoesUsuario ehAdmin={usuario.profile === 'ADMIN'} />
     </Cartao>
   );
 }
