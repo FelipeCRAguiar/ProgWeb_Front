@@ -5,6 +5,7 @@ import Link from "next/link";
 import {motion} from "framer-motion";
 import PetPicture from "./PetPicture";
 import {fetchPetnagensFromApi, Petnagem} from "@/data/Petnagem";
+import Image from "next/image";
 
 export default function PetnagensList(){
   const [items, setItems]= useState<Petnagem[]>([]);
@@ -26,6 +27,7 @@ export default function PetnagensList(){
     return null;
   }
   return(
+    <>
     <div className="relative flex w-fit max-w-full flex-col items-center justify-center">
       <motion.p
         className="relative z-10 mb-6 select-none text-center text-sm font-semibold uppercase tracking-[0.25em] text-[#C4A7E7] drop-shadow-[0_2px_10px_rgba(188,151,249,0.35)] sm:text-base md:mb-8 md:text-lg"
@@ -69,5 +71,20 @@ export default function PetnagensList(){
       </motion.section>
       </div>
     </div>
+    <a
+        href="#sobre-nos"
+        aria-label="Ir para Sobre nós"
+        className="absolute bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center justify-center text-brand transition hover:text-primary-contrast"
+      >
+        <Image
+          src="/img/icons/seta.png"
+          alt="Ir para Sobre nós"
+          width={20}
+          height={20}
+          unoptimized
+          className="h-5 w-5 animate-bounce object-contain"
+        />
+      </a>
+      </>
   );
 }
