@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AnimalCard } from "./AnimalCard";
 import { AnimalTela } from "@/data/animals/animals.mapper";
 
@@ -10,7 +11,9 @@ export function AnimalGrid({ animais }: AnimalGridProps) {
     <ul className="mt-6 flex flex-wrap gap-4">
       {animais.map((animal) => (
         <li key={animal.id}>
-          <AnimalCard nome={animal.nome} imagem={animal.imagem} />
+          <Link href={`/animais/${animal.id}`}>
+            <AnimalCard nome={animal.nome} imagem={animal.imagem} />
+          </Link>
         </li>
       ))}
     </ul>
