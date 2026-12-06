@@ -24,3 +24,7 @@ export function formatarTelefone(telefone) {
 
   return telefone || 'Não informado';
 }
+
+export function dataParaApi(data) {
+  return `${data}T00:00:00.000Z`;
+}
