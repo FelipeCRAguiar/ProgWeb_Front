@@ -71,8 +71,18 @@
   }
 }
 
-@layer components{
-  .nav-glass{
-    @apply border border-border/55 bg-brand-soft/85 text-on-brand shadow-lg backdrop-blur-md;
+@layer components {
+  .nav-glass {
+    @apply border border-border/60 bg-brand-soft/90 text-[#8B4BF5] shadow-lg backdrop-blur-md;
   }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-glass-light {
+  color: #8B4BF5;
+  background-color: rgba(248, 245, 255, 0.95);
+  border-color: rgba(196, 167, 231, 0.6);
 }
