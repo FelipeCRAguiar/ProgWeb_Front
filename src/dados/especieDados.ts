@@ -5,3 +5,7 @@ export function montarEspecie(nome, descricao) {
     active: true,
   };
 }
+
+export function prepararOpcoesEspecies(especies) {
+  return especies.map((especie) => ({ valor: especie.id, texto: especie.name }));
+}
