@@ -27,7 +27,9 @@ export default function PetnagensList(){
     return null;
   }
   return(
-    <>
+    <section
+      id="inicio"
+      className="bg-inicio relative flex min-h-screen w-full items-center justify-center">
     <div className="relative flex w-fit max-w-full flex-col items-center justify-center">
       <motion.p
         className="relative z-10 mb-6 select-none text-center text-sm font-semibold uppercase tracking-[0.25em] text-[#C4A7E7] drop-shadow-[0_2px_10px_rgba(188,151,249,0.35)] sm:text-base md:mb-8 md:text-lg"
@@ -85,6 +87,6 @@ export default function PetnagensList(){
           className="h-5 w-5 animate-bounce object-contain"
         />
       </a>
-      </>
+      </section>
   );
 }

@@ -29,7 +29,7 @@ export default function Footer(){
     };
   }, []);
   return(
-    <footer className="bg-parte1-petnagens text-brand/85 px-6 py-6 border-t border-border/20">
+    <footer className="bg-inicio text-brand/85 px-6 py-6 border-t border-border/20">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
           <p className="text-sm font-semibold text-primary-contrast">Amigos do Bem</p>
