@@ -8,7 +8,7 @@ export default function Navbar() {
   const [animaisAberto, setAnimaisAberto] = useState(false);
   const [pequenosAberto, setPequenosAberto] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-[999] overflow-visible bg-transparent text-text">
+<header className="fixed inset-x-0 top-0 z-[999] overflow-visible bg-primary text-white shadow-md">
       <nav className="mx-auto grid h-20 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6">
         <Link href="/" className="flex shrink-0 items-center justify-self-start">
           <Image

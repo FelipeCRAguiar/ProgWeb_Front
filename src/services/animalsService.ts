@@ -54,3 +54,45 @@ export async function getAnimalById(id: number): Promise<Animal> {
 
   return response.data;
 }
+
+
+export interface CreateAnimalData {
+  nome: string;
+  sexo: string;
+  dataNascimento: string;
+  descricao: string;
+  racaId: number;
+  shelterId: number;
+}
+
+export async function createAnimal(
+  animal: CreateAnimalData
+): Promise<Animal> {
+  const response = await api.post<Animal>("/api/animals", animal);
+
+  return response.data;
+}
+
+
+export interface UpdateAnimalData {
+  nome?: string;
+  sexo?: string;
+  dataNascimento?: string;
+  descricao?: string;
+  racaId?: number;
+}
+
+export async function updateAnimal(
+  id: number,
+  animal: UpdateAnimalData
+): Promise<Animal> {
+  const response = await api.patch<Animal>(`/api/animals/${id}`, animal);
+
+  return response.data;
+}
+
+export async function deleteAnimal(id: number): Promise<void> {
+  await api.delete(`/api/animals/${id}`);
+}
+
+
