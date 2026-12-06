@@ -1,6 +1,5 @@
 import { dataParaApi } from './formatadores';
 
-// Converte o usuário que vem da API para o formato usado nas telas
 export function prepararUsuario(usuario) {
   return {
     id: usuario.id,
@@ -13,7 +12,6 @@ export function prepararUsuario(usuario) {
   };
 }
 
-// Converte os valores do formulário para o formato que a API espera
 export function montarAtualizacaoUsuario(nome, email, telefone, aniversario, cpf) {
   if (cpf.length !== 11) {
     throw new Error('O CPF precisa ter 11 números.');

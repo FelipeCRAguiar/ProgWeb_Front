@@ -13,7 +13,7 @@ export default function PaginaUsuario() {
   const [editando, setEditando] = useState(false);
 
   if (!usuario) {
-    return <h1>Usuario não encontrado</h1>;;
+    return <h1>Usuario não encontrado</h1>;
   }
 
   function terminarEdicao(usuarioAtualizado) {

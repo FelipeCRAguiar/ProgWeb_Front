@@ -5,7 +5,6 @@ import Campo from '@/components/ui/Campo';
 import { montarAtualizacaoUsuario, prepararUsuario } from '@/dados/usuarioDados';
 
 export default function FormUsuario({ usuario, aoSalvar, aoCancelar }) {
-  // Os campos começam com as informações atuais do usuário
   const [nome, setNome] = useState(usuario.nome);
   const [email, setEmail] = useState(usuario.email);
   const [telefone, setTelefone] = useState(usuario.telefone);
