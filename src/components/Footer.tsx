@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { api } from "@/services/api";
+import { api } from "@/lib/api";
 
 interface FooterInfo{
   workingHours: string;

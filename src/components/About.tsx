@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { api } from "@/services/api";
+import { api } from "@/lib/api";
 
 const IMAGEM_ABRIGO= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8ugu9RyMepfkyXZ-FrslCr0ia1cq72ZkDcEUr3uPMHIt2rnKHTZjHdake&s=10";
 interface MetricaImpacto{
