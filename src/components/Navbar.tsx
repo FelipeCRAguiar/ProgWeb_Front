@@ -185,7 +185,7 @@ export default function Navbar(){
         </div>
         <div className="flex items-center gap-3 justify-self-end">
           <Link
-            href="/cadastro"
+            href="/register"
             style={{
                 color: isLightSection?"#8B4BF5":"#FFFFFF",
                 borderColor: isLightSection?"#8B4BF5":"rgba(255, 255, 255, 0.6)",

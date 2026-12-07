@@ -69,7 +69,7 @@ export function FormBuilder({
         formValido = false;
       }
 
-      if (campo.minLength && valorAtual.length < campo.minLength) {
+      if (campo.minLength && valorAtual && valorAtual.length < campo.minLength) {
         novosErros[campo.name] = `Mínimo de ${campo.minLength} caracteres.`;
         formValido = false;
       }

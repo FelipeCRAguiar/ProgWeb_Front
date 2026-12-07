@@ -40,6 +40,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     localStorage.setItem("token", jwtToken);
+    if (resposta.refreshToken) {
+      localStorage.setItem("refreshToken", resposta.refreshToken);
+    }
     setToken(jwtToken);
 
     // Redireciona para a página principal interna do sistema
@@ -54,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function signOut() {
     localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     setToken(null);
     router.push("/login");
   }

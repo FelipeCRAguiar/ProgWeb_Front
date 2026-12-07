@@ -29,8 +29,10 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${plusJakarta.variable} ${outfit.variable}`}>
       <body className="min-h-screen bg-background font-sans text-text antialiased">
-        <Navbar />
-        {children}
+        <AuthProvider>
+          <Navbar />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );
