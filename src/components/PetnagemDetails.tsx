@@ -1,4 +1,4 @@
-import {Petnagem} from "@/data/Petnagem";
+import {Petnagem} from "@/services/PetnagemService";
 
 interface IProps{
   data: Petnagem;
