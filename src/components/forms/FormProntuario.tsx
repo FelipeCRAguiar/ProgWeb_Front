@@ -6,6 +6,8 @@ import Selecao from '@/components/ui/Selecao';
 import { prepararOpcoesAnimais } from '@/dados/animalDados';
 import { montarProntuario, TIPOS_PRONTUARIO } from '@/dados/prontuarioDados';
 import FormBase from './FormBase';
+import { criarProntuario } from '@/services/prontuarioService';
+import { listarAnimais } from '@/services/animalService';
 
 export default function FormProntuario() {
   const [animalId, setAnimalId] = useState('');
@@ -16,7 +18,7 @@ export default function FormProntuario() {
   const [animais, setAnimais] = useState([]);
   const [erroLista, setErroLista] = useState('');
 
-  /*useEffect(() => {
+  useEffect(() => {
     async function carregarAnimais() {
       try {
         const lista = await listarAnimais();
@@ -27,10 +29,10 @@ export default function FormProntuario() {
     }
 
     carregarAnimais();
-  }, []);*/
+  }, []);
 
   async function enviar() {
-    //await criarProntuario(montarProntuario(animalId, tipo, descricao, data, veterinario));
+    await criarProntuario(montarProntuario(animalId, tipo, descricao, data, veterinario));
     setAnimalId('');
     setTipo('');
     setData('');

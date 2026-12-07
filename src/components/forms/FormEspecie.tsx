@@ -4,13 +4,14 @@ import { useState } from 'react';
 import Campo from '@/components/ui/Campo';
 import { montarEspecie } from '@/dados/especieDados';
 import FormBase from './FormBase';
+import { criarEspecie } from '@/services/especieService';
 
 export default function FormEspecie() {
   const [nome, setNome] = useState('');
   const [descricao, setDescricao] = useState('');
 
   async function enviar() {
-    //await criarEspecie(montarEspecie(nome, descricao));
+    await criarEspecie(montarEspecie(nome, descricao));
     setNome('');
     setDescricao('');
     return 'Espécie cadastrada!';

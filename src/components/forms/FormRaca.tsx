@@ -6,6 +6,8 @@ import Selecao from '@/components/ui/Selecao';
 import { prepararOpcoesEspecies } from '@/dados/especieDados';
 import { montarRaca, TAMANHOS } from '@/dados/racaDados';
 import FormBase from './FormBase';
+import { listarEspecies } from '@/services/especieService';
+import { criarRaca } from '@/services/racaService';
 
 export default function FormRaca() {
   const [nome, setNome] = useState('');
@@ -14,7 +16,7 @@ export default function FormRaca() {
   const [especies, setEspecies] = useState([]);
   const [erroLista, setErroLista] = useState('');
 
-  /*useEffect(() => {
+  useEffect(() => {
     async function carregarEspecies() {
       try {
         const lista = await listarEspecies();
@@ -25,10 +27,10 @@ export default function FormRaca() {
     }
 
     carregarEspecies();
-  }, []);*/
+  }, []);
 
   async function enviar() {
-    //await criarRaca(montarRaca(nome, tamanho, especieId));
+    await criarRaca(montarRaca(nome, tamanho, especieId));
     setNome('');
     setTamanho('');
     setEspecieId('');

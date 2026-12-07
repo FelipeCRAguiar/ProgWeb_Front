@@ -5,6 +5,7 @@ import Campo from '@/components/ui/Campo';
 import Selecao from '@/components/ui/Selecao';
 import { montarDoacao, TIPOS_DOACAO } from '@/dados/doacaoDados';
 import FormBase from './FormBase';
+import { criarDoacao } from '@/services/doacaoService';
 
 export default function FormDoacao({ usuarioId }) {
   const [tipo, setTipo] = useState('');
@@ -14,7 +15,7 @@ export default function FormDoacao({ usuarioId }) {
   const ehDinheiro = tipo === 'DINHEIRO';
 
   async function enviar() {
-    //await criarDoacao(montarDoacao(usuarioId, tipo, valor, descricao));
+    await criarDoacao(montarDoacao(usuarioId, tipo, valor, descricao));
     setTipo('');
     setValor('');
     setDescricao('');

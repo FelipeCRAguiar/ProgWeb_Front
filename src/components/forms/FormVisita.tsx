@@ -5,13 +5,14 @@ import Campo from '@/components/ui/Campo';
 import { dataDeHoje } from '@/dados/formatadores';
 import { montarVisita } from '@/dados/visitaDados';
 import FormBase from './FormBase';
+import { criarVisita } from '@/services/visitaService';
 
 export default function FormVisita({ usuarioId }) {
   const [data, setData] = useState('');
   const [hora, setHora] = useState('');
 
   async function enviar() {
-    //await criarVisita(montarVisita(usuarioId, data, hora));
+    await criarVisita(montarVisita(usuarioId, data, hora));
     setData('');
     setHora('');
     return 'Pedido de visita enviado!';

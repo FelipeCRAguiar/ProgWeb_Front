@@ -7,6 +7,8 @@ import { montarAnimal, SEXOS } from '@/dados/animalDados';
 import { dataDeHoje } from '@/dados/formatadores';
 import { prepararOpcoesRacas } from '@/dados/racaDados';
 import FormBase from './FormBase';
+import { listarRacas } from '@/services/racaService';
+import { adicionarImagemAnimal, criarAnimal } from '@/services/animalService';
 
 export default function FormAnimal() {
   const [nome, setNome] = useState('');
@@ -18,18 +20,18 @@ export default function FormAnimal() {
   const [racas, setRacas] = useState([]);
   const [erroLista, setErroLista] = useState('');
 
-  /*useEffect(() => {
+  useEffect(() => {
     async function carregarRacas() {
       try {
         const lista = await listarRacas();
         setRacas(prepararOpcoesRacas(lista));
-      } catch (e) {
+      } catch {
         setErroLista('Não foi possível carregar as raças.');
       }
     }
 
     carregarRacas();
-  }, []);*/
+  }, []);
 
   function limpar() {
     setNome('');
@@ -41,17 +43,17 @@ export default function FormAnimal() {
   }
 
   async function enviar() {
-    //const animal = await criarAnimal(montarAnimal(nome, sexo, nascimento, descricao, racaId));
+    const animal = await criarAnimal(montarAnimal(nome, sexo, nascimento, descricao, racaId));
     const url = imagemUrl.trim();
     limpar();
 
-    /*if (url) {
+    if (url) {
       try {
         await adicionarImagemAnimal(animal.id, url);
-      } catch (e) {
-        throw new Error(`O animal foi cadastrado, mas a imagem não foi salva (não cadastre de novo). ${mensagemDeErro(e)}`);
+      } catch {
+        throw new Error('O animal foi cadastrado, mas a imagem não foi salva (não cadastre de novo).');
       }
-    }*/
+    }
 
     return 'Animal cadastrado!';
   }

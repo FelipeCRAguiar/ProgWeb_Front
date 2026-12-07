@@ -1,10 +1,9 @@
 import Campo from './Campo';
-import { estiloInput } from './estilos';
 
 export default function Selecao({ texto, valor, aoMudar, opcoes }) {
   return (
     <Campo texto={texto}>
-      <select className={estiloInput} value={valor} onChange={(e) => aoMudar(e.target.value)} required>
+      <select className='w-full rounded border border-gray-300 bg-white px-3 py-2 text-base font-normal text-gray-900' value={valor} onChange={(e) => aoMudar(e.target.value)} required>
         <option value=''>Selecione</option>
         {opcoes.map((opcao) => (
           <option key={opcao.valor} value={opcao.valor}>
