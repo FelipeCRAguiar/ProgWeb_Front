@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -28,7 +29,8 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${plusJakarta.variable} ${outfit.variable}`}>
       <body className="min-h-screen bg-background font-sans text-text antialiased">
-        <AuthProvider>{children}</AuthProvider>
+        <Navbar />
+        {children}
       </body>
     </html>
   );
