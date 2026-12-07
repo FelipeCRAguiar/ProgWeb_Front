@@ -32,14 +32,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signIn(dados: LoginPayload) {
     const resposta = await authService.login(dados);
 
-    // Pega o token (aceita tanto 'access_token' quanto 'token' dependendo da API)
-    const jwtToken = resposta.access_token || resposta.token;
+    // Pega o token retornado pela API no campo accessToken
+    const jwtToken = resposta.accessToken;
 
     if (!jwtToken) {
       throw new Error("Token não recebido da API.");
     }
 
     localStorage.setItem("token", jwtToken);
+    if (resposta.refreshToken) {
+      localStorage.setItem("refreshToken", resposta.refreshToken);
+    }
     setToken(jwtToken);
 
     // Redireciona para a página principal interna do sistema
@@ -54,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function signOut() {
     localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     setToken(null);
     router.push("/login");
   }
