@@ -32,8 +32,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signIn(dados: LoginPayload) {
     const resposta = await authService.login(dados);
 
-    // Pega o token (aceita tanto 'access_token' quanto 'token' dependendo da API)
-    const jwtToken = resposta.access_token || resposta.token;
+    // Pega o token retornado pela API no campo accessToken
+    const jwtToken = resposta.accessToken;
 
     if (!jwtToken) {
       throw new Error("Token não recebido da API.");
