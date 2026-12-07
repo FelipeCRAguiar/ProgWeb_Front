@@ -100,14 +100,17 @@ export default function Navbar(){
             className="transition hover:text-brand">
             Sobre
           </Link>
-          <Link href="/animal" className="transition hover:text-brand">
-          Animal
+          <Link href="/animais" className="transition hover:text-brand">
+          Animais
           </Link>
           <Link href="/doacoes" className="transition hover:text-brand">
             Doações
           </Link>
           <Link href="/visita" className="transition hover:text-brand">
             Visita
+          </Link>
+          <Link href="/depoimentos" className="transition hover:text-brand">
+            Depoimentos
           </Link>
         </div>
         <div className="flex items-center gap-3 justify-self-end">
