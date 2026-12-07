@@ -11,3 +11,7 @@ export function montarRaca(nome, tamanho, especieId) {
     speciesId: Number(especieId),
   };
 }
+
+export function prepararOpcoesRacas(racas) {
+  return racas.map((raca) => ({ valor: raca.id, texto: raca.name }));
+}
