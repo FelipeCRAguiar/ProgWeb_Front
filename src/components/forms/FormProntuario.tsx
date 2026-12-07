@@ -24,7 +24,7 @@ export default function FormProntuario() {
         const lista = await listarAnimais();
         setAnimais(prepararOpcoesAnimais(lista));
       } catch {
-        setErroLista('Não foi possível carregar os animais.}');
+        setErroLista('Não foi possível carregar os animais.');
       }
     }
 
