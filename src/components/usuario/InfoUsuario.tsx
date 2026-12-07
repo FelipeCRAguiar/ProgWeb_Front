@@ -2,10 +2,10 @@ import { formatarCpf, formatarData, formatarTelefone } from '@/dados/formatadore
 
 export default function InfoUsuario({ usuario, aoEditar }) {
   const informacoes = [
-    { titulo: 'Nome', valor: usuario.nome },
+    { titulo: 'Nome', valor: usuario.username },
     { titulo: 'Email', valor: usuario.email },
-    { titulo: 'Telefone', valor: formatarTelefone(usuario.telefone) },
-    { titulo: 'Aniversário', valor: formatarData(usuario.aniversario) },
+    { titulo: 'Telefone', valor: formatarTelefone(usuario.phone) },
+    { titulo: 'Aniversário', valor: formatarData(usuario.birthday) },
     { titulo: 'CPF', valor: formatarCpf(usuario.cpf) },
   ];
 
