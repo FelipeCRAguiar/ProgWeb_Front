@@ -1,12 +1,15 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAuth } from "@/contexts/AuthContext";
+
 
 export default function Navbar(){
   const pathname = usePathname();
   const isAuthRoute = pathname === "/login" || pathname === "/register";
+  const { isAuthenticated, signOut } = useAuth();
   const [isLightSection, setIsLightSection]= useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
   const [hoverTopo, setHoverTopo] = useState(false);
@@ -114,20 +117,36 @@ export default function Navbar(){
           </Link>
         </div>
         <div className="flex items-center gap-3 justify-self-end">
-          <Link
-            href="/register"
-            style={{
-                color: effectiveLight?"#8B4BF5":"#FFFFFF",
-                borderColor: effectiveLight?"#8B4BF5":"rgba(255, 255, 255, 0.6)",
-            }}
-            className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10">
-            Registrar
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-on-brand transition hover:bg-primary hover:text-primary-contrast">
-            Entrar
-          </Link>
+          {isAuthenticated ? (
+            <button
+              type="button"
+              onClick={signOut}
+              style={{
+                color: effectiveLight ? "#8B4BF5" : "#FFFFFF",
+                borderColor: effectiveLight ? "#8B4BF5" : "rgba(255, 255, 255, 0.6)",
+              }}
+              className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10"
+            >
+              Sair
+            </button>
+          ) : (
+            <>
+              <Link
+                href="/register"
+                style={{
+                  color: effectiveLight ? "#8B4BF5":"#FFFFFF",
+                  borderColor: effectiveLight ? "#8B4BF5":"rgba(255, 255, 255, 0.6)",
+                }}
+                className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10">
+                Registrar
+              </Link>
+              <Link
+                href="/login"
+                className="rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-on-brand transition hover:bg-primary hover:text-primary-contrast">
+                Entrar
+              </Link>
+            </>
+          )}
         </div>
       </nav>
     </header>
