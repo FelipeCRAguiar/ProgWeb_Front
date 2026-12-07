@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import StatusBadge from "@/components/StatusBadge";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -8,6 +10,7 @@ import {
   deleteAnimal,
   Animal,
 } from "@/services/animalsService";
+import DetailCard from "@/components/DetailCard";
 
 export default function AnimalPage() {
   const params = useParams();
@@ -113,29 +116,19 @@ export default function AnimalPage() {
           </h1>
 
           <div className="space-y-3 text-text-muted">
-            <p>
-              <strong className="text-text">Nome:</strong> {animal.name}
-            </p>
-            <p>
-              <strong className="text-text">Espécie:</strong>{" "}
-              {animal.race.species.name}
-            </p>
-            <p>
-              <strong className="text-text">Raça:</strong> {animal.race.name}
-            </p>
-            <p>
-              <strong className="text-text">Porte:</strong> {animal.race.size}
-            </p>
-            <p>
-              <strong className="text-text">Sexo:</strong> {animal.sex}
-            </p>
-            <p>
-              <strong className="text-text">Status:</strong> {animal.status}
-            </p>
-            <p>
-              <strong className="text-text">Descrição:</strong>{" "}
-              {animal.description || "Sem descrição."}
-            </p>
+            <DetailCard label="Nome" value={animal.name} />
+            <DetailCard label="Espécie" value={animal.race.species.name} />
+            <DetailCard label="Raça" value={animal.race.name} />
+            <DetailCard label="Porte" value={animal.race.size} />
+            <DetailCard label="Sexo" value={animal.sex} />
+           <p className="flex items-center gap-2">
+  <strong className="text-text">Status:</strong>
+  <StatusBadge status={animal.status} />
+</p>
+            <DetailCard
+              label="Descrição"
+              value={animal.description || "Sem descrição."}
+            />
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
