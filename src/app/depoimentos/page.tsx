@@ -46,7 +46,7 @@ export default function DepoimentosPage() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
+    <main className="mx-auto max-w-4xl px-6 pb-6 pt-24">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-primary">Depoimentos</h1>
         <button
