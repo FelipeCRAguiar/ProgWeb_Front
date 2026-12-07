@@ -1,37 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import axios from "axios";
 import { useDepoimentos } from "@/hooks/useDepoimentos";
 import { DepoimentoTela } from "@/data/testimonials/testimonials.mapper";
-import {
-  criarDepoimento,
-  atualizarDepoimento,
-  excluirDepoimento,
-  DadosDepoimento,
-} from "@/services/testimonials/testimonialsService";
+import { DadosDepoimento } from "@/services/testimonials/testimonialsService";
 import { TestimonialCard } from "@/components/testimonials/TestimonialCard";
 import { TestimonialForm } from "@/components/testimonials/TestimonialForm";
 import { FormModal } from "@/components/FormModal";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 
-function mensagemDeErro(erro: unknown) {
-  if (axios.isAxiosError(erro)) {
-    const status = erro.response?.status;
-    if (status === 400) return "Dados inválidos. Confira os campos.";
-    if (status === 403) return "Só administradores podem fazer isso.";
-    if (status === 404) return "Depoimento não encontrado.";
-  }
-  return "Não foi possível concluir a ação. Tente de novo.";
-}
-
 export default function DepoimentosPage() {
-  const { dados, carregando, erro, recarregar } = useDepoimentos();
+  const { dados, carregando, erro, mensagem, salvar, excluir } = useDepoimentos();
   const [formAberto, setFormAberto] = useState(false);
   const [depoimentoEditando, setDepoimentoEditando] = useState<DepoimentoTela>();
   const [depoimentoExcluindo, setDepoimentoExcluindo] = useState<DepoimentoTela>();
-  const [mensagem, setMensagem] = useState("");
 
   function abrirNovo() {
     setDepoimentoEditando(undefined);
@@ -48,35 +31,18 @@ export default function DepoimentosPage() {
     setDepoimentoEditando(undefined);
   }
 
-  async function salvar(dadosFormulario: DadosDepoimento) {
-    try {
-      if (depoimentoEditando) {
-        await atualizarDepoimento(depoimentoEditando.id, dadosFormulario);
-        setMensagem("Depoimento atualizado com sucesso.");
-      } else {
-        await criarDepoimento(dadosFormulario);
-        setMensagem("Depoimento criado com sucesso.");
-      }
+  async function salvarFormulario(dadosFormulario: DadosDepoimento) {
+    const deuCerto = await salvar(dadosFormulario, depoimentoEditando?.id);
+    if (deuCerto) {
       fecharForm();
-      recarregar();
-    } catch (e) {
-      setMensagem(mensagemDeErro(e));
     }
   }
 
   async function confirmarExclusao() {
-    if (!depoimentoExcluindo) {
-      return;
+    if (depoimentoExcluindo) {
+      await excluir(depoimentoExcluindo.id);
     }
-    try {
-      await excluirDepoimento(depoimentoExcluindo.id);
-      setMensagem("Depoimento excluído com sucesso.");
-      recarregar();
-    } catch (e) {
-      setMensagem(mensagemDeErro(e));
-    } finally {
-      setDepoimentoExcluindo(undefined);
-    }
+    setDepoimentoExcluindo(undefined);
   }
 
   return (
@@ -123,7 +89,7 @@ export default function DepoimentosPage() {
         <TestimonialForm
           key={depoimentoEditando ? depoimentoEditando.id : "novo"}
           depoimento={depoimentoEditando}
-          onSalvar={salvar}
+          onSalvar={salvarFormulario}
           onCancelar={fecharForm}
         />
       </FormModal>
