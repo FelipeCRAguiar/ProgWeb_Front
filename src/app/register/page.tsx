@@ -44,10 +44,10 @@ export default function RegisterPage() {
     },
     {
       name: "telefone",
-      label: "Telefone",
+      label: "Telefone (opcional)",
       type: "tel",
       placeholder: "(00) 00000-0000",
-      required: true,
+      required: false,
       minLength: 10,
     },
     {
@@ -63,12 +63,14 @@ export default function RegisterPage() {
     setApiError(null);
 
     try {
+      const telefone = dados.telefone?.trim();
+
       await signUp({
-        nome: dados.nome,
-        email: dados.email,
+        nome: dados.nome.trim(),
+        email: dados.email.trim(),
         senha: dados.senha,
-        cpf: dados.cpf,
-        telefone: dados.telefone,
+        cpf: dados.cpf.trim(),
+        ...(telefone ? { telefone } : {}),
         dataNascimento: dados.dataNascimento,
       });
     } catch (error) {

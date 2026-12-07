@@ -25,6 +25,7 @@ export default function LoginPage() {
       type: "password",
       placeholder: "Digite sua senha",
       required: true,
+      minLength: 6,
     },
   ];
 
@@ -33,7 +34,7 @@ export default function LoginPage() {
     setApiError(null);
 
     try {
-      await signIn({ email: dados.email, senha: dados.senha });
+      await signIn({ email: dados.email.trim(), senha: dados.senha });
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const mensagem =
