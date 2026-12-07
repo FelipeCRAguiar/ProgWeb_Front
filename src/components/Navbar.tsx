@@ -8,7 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export default function Navbar(){
   const pathname = usePathname();
-  const isAuthRoute = pathname === "/login" || pathname === "/register";
+  const isHomeRoute= pathname==="/";
   const { isAuthenticated, signOut } = useAuth();
   const [isLightSection, setIsLightSection]= useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
@@ -56,10 +56,11 @@ export default function Navbar(){
         window.addEventListener('mousemove', handleMouseMove,{ passive: true });
 
     return()=>{
+        window.removeEventListener("scroll", handleScroll);
         window.removeEventListener("mousemove", handleMouseMove);
     };
     },[hoverTopo]);
-    const effectiveLight = isLightSection || isAuthRoute;
+    const effectiveLight= !isHomeRoute||isLightSection;
     const textColor= effectiveLight?'text-[#8B4BF5]':'text-white/90';
     const estaVisivel= showNavbar||hoverTopo;
   return(
@@ -111,9 +112,6 @@ export default function Navbar(){
           </Link>
           <Link href="/visita" className="transition hover:text-brand">
             Visita
-          </Link>
-          <Link href="/depoimentos" className="transition hover:text-brand">
-            Depoimentos
           </Link>
         </div>
         <div className="flex items-center gap-3 justify-self-end">
