@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Campo from '@/components/ui/Campo';
 import Selecao from '@/components/ui/Selecao';
-import { estiloInput } from '@/components/ui/estilos';
 import { montarAnimal, SEXOS } from '@/dados/animalDados';
 import { dataDeHoje } from '@/dados/formatadores';
 import { prepararOpcoesRacas } from '@/dados/racaDados';

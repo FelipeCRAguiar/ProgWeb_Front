@@ -28,3 +28,10 @@ export function formatarTelefone(telefone) {
 export function dataParaApi(data) {
   return `${data}T00:00:00.000Z`;
 }
+
+export function dataDeHoje() {
+  const hoje = new Date();
+  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoje.getDate()).padStart(2, '0');
+  return `${hoje.getFullYear()}-${mes}-${dia}`;
+}
