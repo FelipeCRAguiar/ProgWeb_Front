@@ -2,23 +2,26 @@ import { api } from "@/lib/api";
 
 export interface LoginPayload {
   email: string;
-  password: string;
+  senha: string;
 }
 
 export interface RegisterPayload {
-  name: string;
+  nome: string;
   email: string;
-  password: string;
+  senha: string;
+  cpf: string;
+  telefone: string;
+  dataNascimento: string;
 }
 
 export const authService = {
   async login(dados: LoginPayload) {
-    const response = await api.post("/auth/login", dados);
+    const response = await api.post("/api/auth/login", dados);
     return response.data;
   },
 
   async register(dados: RegisterPayload) {
-    const response = await api.post("/users", dados);
+    const response = await api.post("/api/auth/register", dados);
     return response.data;
   },
 };

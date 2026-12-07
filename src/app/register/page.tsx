@@ -13,7 +13,7 @@ export default function RegisterPage() {
 
   const camposCadastro: FieldConfig[] = [
     {
-      name: "name",
+      name: "nome",
       label: "Nome Completo",
       type: "text",
       placeholder: "Seu nome",
@@ -27,12 +27,34 @@ export default function RegisterPage() {
       required: true,
     },
     {
-      name: "password",
+      name: "senha",
       label: "Senha",
       type: "password",
       placeholder: "Mínimo 6 caracteres",
       required: true,
       minLength: 6,
+    },
+    {
+      name: "cpf",
+      label: "CPF",
+      type: "text",
+      placeholder: "000.000.000-00",
+      required: true,
+      minLength: 11,
+    },
+    {
+      name: "telefone",
+      label: "Telefone",
+      type: "tel",
+      placeholder: "(00) 00000-0000",
+      required: true,
+      minLength: 10,
+    },
+    {
+      name: "dataNascimento",
+      label: "Data de Nascimento",
+      type: "date",
+      required: true,
     },
   ];
 
@@ -42,9 +64,12 @@ export default function RegisterPage() {
 
     try {
       await signUp({
-        name: dados.name,
+        nome: dados.nome,
         email: dados.email,
-        password: dados.password,
+        senha: dados.senha,
+        cpf: dados.cpf,
+        telefone: dados.telefone,
+        dataNascimento: dados.dataNascimento,
       });
     } catch (error) {
       if (axios.isAxiosError(error)) {

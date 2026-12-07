@@ -7,18 +7,18 @@ import { AuthProvider } from "@/contexts/AuthContext";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable:"--font-jakarta",
+  variable: "--font-jakarta",
 });
 
 const outfit = Outfit({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable:"--font-outfit",
+  variable: "--font-outfit",
 });
 
 export const metadata: Metadata = {
-  title:"Amigos do bem",
-  description:"Site para adoções, visitas, doações e gestão do abrigo Amigos do bem.",
+  title: "Amigos do bem",
+  description: "Site para adoções, visitas, doações e gestão do abrigo Amigos do bem.",
 };
 
 export default function RootLayout({

@@ -6,7 +6,7 @@ import { PasswordInput } from "@/components/PasswordInput";
 export interface FieldConfig {
   name: string;
   label: string;
-  type: "text" | "email" | "password" | "number";
+  type: "text" | "email" | "password" | "number" | "date" | "tel";
   placeholder?: string;
   required?: boolean;
   minLength?: number;
@@ -62,6 +62,11 @@ export function FormBuilder({
           novosErros[campo.name] = "Digite um e-mail válido.";
           formValido = false;
         }
+      }
+
+      if (campo.type === "date" && valorAtual && Number.isNaN(Date.parse(valorAtual))) {
+        novosErros[campo.name] = "Digite uma data válida.";
+        formValido = false;
       }
 
       if (campo.minLength && valorAtual.length < campo.minLength) {
