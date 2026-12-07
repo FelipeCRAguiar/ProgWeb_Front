@@ -21,7 +21,7 @@ export default function About({ metrics = cardsBaseImpacto }: AboutProps){
               Nosso propósito
             </span>
             <h2 className="mt-2 text-5xl font-black tracking-tight text-[#1B033C]">
-              Sobre nós.
+              Sobre nós
             </h2>
             <p className="mt-3 text-lg font-medium text-text-muted">
               Resgate, cuidado e uma segunda chance.
@@ -67,7 +67,7 @@ export default function About({ metrics = cardsBaseImpacto }: AboutProps){
               Nosso impacto
             </span>
             <h3 className="mt-2 text-3xl font-black tracking-tight text-[#1B033C]">
-              Vidas mudadas.
+              Vidas mudadas
             </h3>
             <p className="mt-2 text-base font-medium text-text-muted">
               Faça parte da nossa história e ajude a transformar mais recomeços.
