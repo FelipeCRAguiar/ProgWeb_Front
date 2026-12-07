@@ -1,10 +1,12 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000",
+  timeout: 10000,
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
-
-// 1. Antes de cada requisição sair, coloca o token JWT no cabeçalho
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
     const token = localStorage.getItem("token");
@@ -14,8 +16,6 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
-
-// 2. Se a API responder com erro 401 (token expirado ou inválido), limpa e volta pro login
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -23,7 +23,6 @@ api.interceptors.response.use(
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 
-      // Só redireciona se já não estiver na tela de login
       if (window.location.pathname !== "/login") {
         window.location.href = "/login";
       }
