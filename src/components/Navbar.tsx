@@ -1,9 +1,12 @@
 "use client";
-import React,{ useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Navbar(){
+  const pathname = usePathname();
+  const isAuthRoute = pathname === "/login" || pathname === "/register";
   const [animaisAberto, setAnimaisAberto]= useState(false);
   const [pequenosAberto, setPequenosAberto]= useState(false);
   const [isLightSection, setIsLightSection]= useState(false);
@@ -60,7 +63,8 @@ export default function Navbar(){
         window.removeEventListener("mousemove", handleMouseMove);
     };
     },[hoverTopo, animaisAberto, pequenosAberto]);
-    const textColor= isLightSection?'text-[#8B4BF5]':'text-white/90';
+    const effectiveLight = isLightSection || isAuthRoute;
+    const textColor= effectiveLight?'text-[#8B4BF5]':'text-white/90';
     const estaVisivel= showNavbar||hoverTopo;
   return(
     <header
@@ -77,13 +81,13 @@ export default function Navbar(){
     className={`fixed inset-x-0 top-0 z-[999] overflow-visible transition-all duration-300 ${
     estaVisivel ? "translate-y-0" : "-translate-y-full"}
     } ${
-    isLightSection? 'bg-[#F8F5FF]/90 text-[#8B4BF5] border-b border-[#C4A7E7]/50 backdrop-blur-md shadow-sm':'bg-transparent text-white'}`}>
+    effectiveLight? 'bg-[#F8F5FF]/90 text-[#8B4BF5] border-b border-[#C4A7E7]/50 backdrop-blur-md shadow-sm':'bg-transparent text-white'}`}>
       <nav className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6">
         <Link href="/#inicio"
         onClick={irParaInicio}
         className="flex shrink-0 items-center justify-self-start">
           <Image
-            src={isLightSection?"/img/icons/logo.png":"/img/icons/logoBranca.png"}
+            src={effectiveLight?"/img/icons/logo.png":"/img/icons/logoBranca.png"}
             alt="Amigos do bem"
             width={180}
             height={72}
@@ -119,7 +123,7 @@ export default function Navbar(){
               <div className="absolute left-0 top-full pt-2">
                 <div 
                 className={`nav-glass w-60 rounded-lg p-1.5 ${
-                        isLightSection ? "nav-glass-light" :""
+                        effectiveLight ? "nav-glass-light" :""
                         }`}> 
                   <Link
                     href="/animais/cachorros"
@@ -148,7 +152,7 @@ export default function Navbar(){
                       <div className="left-full top-0 pt-1 sm:absolute sm:pl-1.5 sm:pt-0">
                         <div
                         className={`nav-glass w-48 rounded-lg p-1.5 ${
-                        isLightSection ? "nav-glass-light" : ""
+                        effectiveLight ? "nav-glass-light" : ""
                         }`}>    
                           <Link
                             href="/animais/pequenos/hamster"
@@ -185,10 +189,10 @@ export default function Navbar(){
         </div>
         <div className="flex items-center gap-3 justify-self-end">
           <Link
-            href="/cadastro"
+            href="/register"
             style={{
-                color: isLightSection?"#8B4BF5":"#FFFFFF",
-                borderColor: isLightSection?"#8B4BF5":"rgba(255, 255, 255, 0.6)",
+                color: effectiveLight?"#8B4BF5":"#FFFFFF",
+                borderColor: effectiveLight?"#8B4BF5":"rgba(255, 255, 255, 0.6)",
             }}
             className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10">
             Registrar
