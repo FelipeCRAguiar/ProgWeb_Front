@@ -1,13 +1,13 @@
 'use client';
 
-import { usuarioTeste } from '@/auth/testUsuario';
+import { useUsuarioLogado } from '@/auth/useUsuarioLogado';
 import FormVisita from '@/components/forms/FormVisita';
 
 export default function PaginaNovaVisita() {
-  const usuario = usuarioTeste;
+  const { usuario, erro } = useUsuarioLogado('comum');
 
   if (!usuario) {
-    return <h1>Usuario não encontrado</h1>;
+    return <p>{erro}</p>;
   }
 
   return <FormVisita usuarioId={usuario.id} />;

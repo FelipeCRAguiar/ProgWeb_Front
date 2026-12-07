@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Campo from '@/components/ui/Campo';
 import { montarAtualizacaoUsuario, prepararUsuario } from '@/dados/usuarioDados';
+import { atualizarMeuUsuario, buscarMeuUsuario } from '@/services/usuarioService';
 
 export default function FormUsuario({ usuario, aoSalvar, aoCancelar }) {
   const [nome, setNome] = useState(usuario.nome);
@@ -20,8 +21,9 @@ export default function FormUsuario({ usuario, aoSalvar, aoCancelar }) {
 
     try {
       const dados = montarAtualizacaoUsuario(nome, email, telefone, aniversario, cpf);
-      //const usuarioAtualizado = await salvarUsuario(dados);
-      aoSalvar(prepararUsuario(dados));
+      await atualizarMeuUsuario(dados)
+      const usuarioAtualizado = await buscarMeuUsuario();
+      aoSalvar(prepararUsuario(usuarioAtualizado));
     } catch {
       setErro('Oops! Houve algum problema');
       setSalvando(false);

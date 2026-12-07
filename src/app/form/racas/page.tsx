@@ -1,13 +1,13 @@
 'use client';
 
-import { usuarioTeste } from '@/auth/testUsuario';
+import { useUsuarioLogado } from '@/auth/useUsuarioLogado';
 import FormRaca from '@/components/forms/FormRaca';
 
 export default function PaginaNovaRaca() {
-  const usuario = usuarioTeste;
+  const { usuario, erro } = useUsuarioLogado('admin');
 
   if (!usuario) {
-    return <h1>Usuario não encontrado</h1>;
+    return <p>{erro}</p>;
   }
 
   return <FormRaca />;

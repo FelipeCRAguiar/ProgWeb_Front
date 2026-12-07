@@ -1,13 +1,13 @@
 'use client';
 
-import { usuarioTeste } from '@/auth/testUsuario';
+import { useUsuarioLogado } from '@/auth/useUsuarioLogado';
 import FormAnimal from '@/components/forms/FormAnimal';
 
 export default function PaginaNovoAnimal() {
-  const usuario = usuarioTeste;
+  const { usuario, erro } = useUsuarioLogado('admin');
 
   if (!usuario) {
-    return <h1>Usuario não encontrado</h1>;
+    return <p>{erro}</p>;
   }
 
   return <FormAnimal />;

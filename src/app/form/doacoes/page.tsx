@@ -1,13 +1,13 @@
 'use client';
 
-import { usuarioTeste } from '@/auth/testUsuario';
+import { useUsuarioLogado } from '@/auth/useUsuarioLogado';
 import FormDoacao from '@/components/forms/FormDoacao';
 
 export default function PaginaNovaDoacao() {
-  const usuario = usuarioTeste;
+  const { usuario, erro } = useUsuarioLogado('comum');
 
   if (!usuario) {
-    return <h1>Usuario não encontrado</h1>;
+    return <p>{erro}</p>;
   }
 
   return <FormDoacao usuarioId={usuario.id} />;
