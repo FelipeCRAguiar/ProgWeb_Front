@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Navbar(){
   const pathname = usePathname();
-  const isAuthRoute = pathname === "/login" || pathname === "/cadastro";
+  const isAuthRoute = pathname === "/login" || pathname === "/register";
   const [animaisAberto, setAnimaisAberto]= useState(false);
   const [pequenosAberto, setPequenosAberto]= useState(false);
   const [isLightSection, setIsLightSection]= useState(false);
@@ -189,7 +189,7 @@ export default function Navbar(){
         </div>
         <div className="flex items-center gap-3 justify-self-end">
           <Link
-            href="/cadastro"
+            href="/register"
             style={{
                 color: effectiveLight?"#8B4BF5":"#FFFFFF",
                 borderColor: effectiveLight?"#8B4BF5":"rgba(255, 255, 255, 0.6)",
