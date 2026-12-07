@@ -1,33 +1,11 @@
 "use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { api } from "@/lib/api";
+import type { FooterInfo } from "@/services/FooterService";
 
-interface FooterInfo{
-  workingHours: string;
-  address: string;
-  phone: string;
+interface FooterProps {
+  info?: FooterInfo | null;
 }
-export default function Footer(){
-  const [info, setInfo]= useState<FooterInfo|null>(null);
-  useEffect(()=>{
-    let ativo= true;
-    async function carregarInfo(){
-      try {
-        const response = await api.get<FooterInfo>("/shelter/footer-info");
-        if(ativo && response.data) {
-          setInfo(response.data);
-        }
-      }catch(error) {
-        console.error("Erro ao buscar informações do rodapé:", error);
-      }
-    }
-    carregarInfo();
-    return()=> {
-      ativo= false;
-    };
-  }, []);
+export default function Footer({ info }: FooterProps){
   return(
     <footer className="bg-inicio text-brand/85 px-6 py-6 border-t border-border/20">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
