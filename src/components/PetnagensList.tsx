@@ -4,7 +4,7 @@ import {useEffect, useState} from "react";
 import Link from "next/link";
 import {motion} from "framer-motion";
 import PetPicture from "./PetPicture";
-import {fetchPetnagensFromApi, Petnagem} from "@/data/Petnagem";
+import {fetchPetnagensFromApi, Petnagem} from "@/services/PetnagemService";
 import Image from "next/image";
 
 export default function PetnagensList(){
