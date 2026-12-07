@@ -35,12 +35,12 @@ export default function About({ metrics = cardsBaseImpacto }: AboutProps){
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/animais/cachorros"
+                href="/animais"
                 className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-contrast shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1B033C]">
                 Adote um animal
               </Link>
               <Link
-                href="/doacoes"
+                href="/form/doacoes"
                 className="rounded-full border border-border-strong bg-paper/20 px-6 py-3 text-sm font-semibold text-[#1B033C] backdrop-blur-xs transition hover:border-primary hover:bg-paper/45 hover:text-primary">
                 Doe agora
               </Link>

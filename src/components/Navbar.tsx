@@ -8,7 +8,8 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export default function Navbar(){
   const pathname = usePathname();
-  const isHomeRoute= pathname==="/";
+  const isPetnagemRoute = pathname === "/petnagem" || pathname.startsWith("/petnagem/");
+  const isTransparentRoute = pathname === "/" || isPetnagemRoute;
   const isAuthRoute = pathname === '/login' || pathname === '/register' || pathname === '/usuario' || pathname.startsWith('/form/');
   const { isAuthenticated, signOut } = useAuth();
   const [isLightSection, setIsLightSection]= useState(false);
@@ -61,7 +62,7 @@ export default function Navbar(){
         window.removeEventListener("mousemove", handleMouseMove);
     };
     },[hoverTopo]);
-    const effectiveLight= !isHomeRoute||isLightSection;
+    const effectiveLight= !isTransparentRoute||isLightSection;
     const textColor= effectiveLight?'text-[#8B4BF5]':'text-white/90';
     const estaVisivel= showNavbar||hoverTopo;
   return(
