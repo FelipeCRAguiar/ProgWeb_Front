@@ -21,7 +21,7 @@ export default function AnimaisPage() {
   } = useAnimais();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 pb-6 pt-24">
+    <main className="mx-auto min-h-[calc(100vh-8rem)] max-w-6xl p-6 pt-28 pb-12">
       <h1 className="text-3xl font-bold text-primary">Animais</h1>
       <p className="text-text-muted">Encontre seu novo amigo</p>
 
