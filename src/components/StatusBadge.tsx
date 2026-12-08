@@ -1,5 +1,5 @@
-import { statusLabels } from "../data/listagens";
-import type { Registro } from "../types/listagens";
+import { statusLabels } from "@/app/data/listagens";
+import type { Registro } from "@/app/types/listagens";
 
 export function StatusBadge({ status }: { status: Registro["status"] }) {
     const cor = ["CONFIRMADO", "CONFIRMADA", "APROVADO"].includes(status)
