@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { DataTable, type Coluna } from "../components/DataTable";
-import { FilterBar } from "../components/FilterBar";
-import { StatusBadge } from "../components/StatusBadge";
+import { DataTable, type Coluna } from "@/components/DataTable";
+import { FilterBar } from "@/components/FilterBar";
+import { StatusBadge } from "@/components/StatusBadge";
 import { acoes, categorias, statusPorCategoria, textoBusca, type LinhaSolicitacao } from "../data/listagens";
 import type { Categoria } from "../types/listagens";
 import type { useListagens } from "../hooks/useListagens";

@@ -2,7 +2,7 @@
 
 import { useListagens } from "../hooks/useListagens";
 import { ListagensLayout } from "../layouts/ListagensLayout";
-import { ProtectedRoute } from "../routes/ProtectedRoute";
+import { ProtectedRoute } from "@/routes/ProtectedRoute";
 
 export default function Page() {
     const listagem = useListagens("adocoes");

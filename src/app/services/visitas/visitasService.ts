@@ -1,4 +1,4 @@
-import { api } from "../../lib/api";
+import { api } from "@/lib/api";
 import type { Acao, SessaoUsuario, Visita } from "../../types/listagens";
 
 export const visitasService = {

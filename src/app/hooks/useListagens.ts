@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { visitasService } from "../services/visitas/visitasService";
 import { doacoesService } from "../services/doacoes/doacoesService";
 import { adocoesService } from "../services/adocoes/adocoesService";
