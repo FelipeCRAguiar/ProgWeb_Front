@@ -71,6 +71,9 @@
   .bg-inicio {
     background-image: radial-gradient(circle at top, #3B1678 0%, #1B033C 65%, #110126 100%);
   }
+  .bg-footer {
+    background-color: #110126;
+  }
 }
 
 
@@ -89,4 +92,8 @@ html {
   color: #8B4BF5;
   background-color: rgba(248, 245, 255, 0.95);
   border-color: rgba(196, 167, 231, 0.6);
+}
+
+body:has([data-hide-footer]) footer {
+  display: none;
 }

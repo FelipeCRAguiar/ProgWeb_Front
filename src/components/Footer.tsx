@@ -1,35 +1,19 @@
 "use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { api } from "@/lib/api";
+import type { FooterInfo } from "@/services/FooterService";
+import { usePathname } from "next/navigation";
 
-interface FooterInfo{
-  workingHours: string;
-  address: string;
-  phone: string;
+interface FooterProps{
+  info?: FooterInfo | null;
 }
-export default function Footer(){
-  const [info, setInfo]= useState<FooterInfo|null>(null);
-  useEffect(()=>{
-    let ativo= true;
-    async function carregarInfo(){
-      try {
-        const response = await api.get<FooterInfo>("/shelter/footer-info");
-        if(ativo && response.data) {
-          setInfo(response.data);
-        }
-      }catch(error) {
-        console.error("Erro ao buscar informações do rodapé:", error);
-      }
-    }
-    carregarInfo();
-    return()=> {
-      ativo= false;
-    };
-  }, []);
+const AUTH_ROUTES= ["/login", "/register"];
+export default function Footer({ info }: FooterProps){
+  const pathname = usePathname();
+  if (AUTH_ROUTES.includes(pathname)){
+    return null;
+  }
   return(
-    <footer className="bg-inicio text-brand/85 px-6 py-6 border-t border-border/20">
+    <footer className="bg-footer text-brand/85 px-6 py-3 border-t border-border/20">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
           <p className="text-sm font-semibold text-primary-contrast">Amigos do Bem</p>
@@ -41,6 +25,7 @@ export default function Footer(){
             </div>
           )}
         </div>
+        {pathname === "/" && (
         <a
           href="#inicio"
           className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand transition hover:text-primary-contrast">
@@ -53,6 +38,7 @@ export default function Footer(){
             unoptimized
             className="h-3.5 w-3.5 object-contain" />
         </a>
+        )}
       </div>
     </footer>
   );

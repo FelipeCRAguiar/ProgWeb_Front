@@ -4,7 +4,7 @@ import ImageGato from "../../public/img/PetHero/SFGato.png";
 import ImageCao from "../../public/img/PetHero/SFCao.png";
 import ImageHamster from "../../public/img/PetHero/SFHamster.png";
 import ImageCoelho from "../../public/img/PetHero/SFCoelho.png";
-import {Petnagem} from "@/data/Petnagem";
+import {Petnagem} from "@/services/PetnagemService";
 
 const petsImageByCapeColor: Record<string, StaticImageData>={
   verde: ImagePorquinho,

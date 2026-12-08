@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import {AnimatePresence, motion} from "framer-motion";
-import {Petnagem} from "@/data/Petnagem";
+import {Petnagem} from "@/services/PetnagemService";
 import PetnagemDetails from "./PetnagemDetails";
 import PetPicture from "./PetPicture";
 

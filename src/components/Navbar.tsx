@@ -8,7 +8,8 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export default function Navbar(){
   const pathname = usePathname();
-  const isAuthRoute = pathname === "/login" || pathname === "/register";
+  const isHomeRoute= pathname==="/";
+  const isAuthRoute = pathname === '/login' || pathname === '/register' || pathname === '/usuario' || pathname.startsWith('/form/');
   const { isAuthenticated, signOut } = useAuth();
   const [isLightSection, setIsLightSection]= useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
@@ -56,10 +57,11 @@ export default function Navbar(){
         window.addEventListener('mousemove', handleMouseMove,{ passive: true });
 
     return()=>{
+        window.removeEventListener("scroll", handleScroll);
         window.removeEventListener("mousemove", handleMouseMove);
     };
     },[hoverTopo]);
-    const effectiveLight = isLightSection || isAuthRoute;
+    const effectiveLight= !isHomeRoute||isLightSection;
     const textColor= effectiveLight?'text-[#8B4BF5]':'text-white/90';
     const estaVisivel= showNavbar||hoverTopo;
   return(
@@ -106,29 +108,35 @@ export default function Navbar(){
           <Link href="/animais" className="transition hover:text-brand">
           Animais
           </Link>
-          <Link href="/doacoes" className="transition hover:text-brand">
+          <Link href="/form/doacoes" className="transition hover:text-brand">
             Doações
           </Link>
-          <Link href="/visita" className="transition hover:text-brand">
+          <Link href="/form/visitas" className="transition hover:text-brand">
             Visita
-          </Link>
-          <Link href="/depoimentos" className="transition hover:text-brand">
-            Depoimentos
           </Link>
         </div>
         <div className="flex items-center gap-3 justify-self-end">
           {isAuthenticated ? (
-            <button
-              type="button"
-              onClick={signOut}
-              style={{
-                color: effectiveLight ? "#8B4BF5" : "#FFFFFF",
-                borderColor: effectiveLight ? "#8B4BF5" : "rgba(255, 255, 255, 0.6)",
-              }}
-              className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10"
-            >
-              Sair
-            </button>
+            <>
+              <Link href='/usuario' style={{
+                  color: effectiveLight ? "#8B4BF5" : "#FFFFFF",
+                  borderColor: effectiveLight ? "#8B4BF5" : "rgba(255, 255, 255, 0.6)",
+                }}
+                className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10">
+                User
+              </Link>
+              <button
+                type="button"
+                onClick={signOut}
+                style={{
+                  color: effectiveLight ? "#8B4BF5" : "#FFFFFF",
+                  borderColor: effectiveLight ? "#8B4BF5" : "rgba(255, 255, 255, 0.6)",
+                }}
+                className="rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-[#8B4BF5]/10"
+              >
+                Sair
+              </button>
+            </>
           ) : (
             <>
               <Link
