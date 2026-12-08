@@ -1,24 +1,32 @@
+import { api } from "@/lib/api";
 
-import api from "@/lib/api";
-
-interface LoginData {
+export interface LoginPayload {
   email: string;
   senha: string;
 }
 
-interface LoginResponse {
+export interface RegisterPayload {
+  nome: string;
+  email: string;
+  senha: string;
+  cpf: string;
+  telefone?: string;
+  dataNascimento: string;
+}
+
+export interface AuthResponse {
   accessToken: string;
   refreshToken: string;
 }
 
-export async function login(data: LoginData): Promise<LoginResponse> {
-  const response = await api.post<LoginResponse>("/api/auth/login", data);
+export const authService = {
+  async login(dados: LoginPayload): Promise<AuthResponse> {
+    const response = await api.post<AuthResponse>("/api/auth/login", dados);
+    return response.data;
+  },
 
-  localStorage.setItem("token", response.data.accessToken);
-
-  return response.data;
-}
-
-export function logout() {
-  localStorage.removeItem("token");
-}
+  async register(dados: RegisterPayload): Promise<AuthResponse> {
+    const response = await api.post<AuthResponse>("/api/auth/register", dados);
+    return response.data;
+  },
+};

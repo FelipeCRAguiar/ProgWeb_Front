@@ -1,5 +1,6 @@
+"use client";
 
-import DataTable from "@/components/DataTable";
+import { DataTable, type Coluna } from "@/components/DataTable";
 
 const usuarios = [
   { id: 1, username: "Ana Silva", email: "ana@email.com", phone: "21999990001", profile: "ADOTANTE", status: "ATIVO" },
@@ -16,12 +17,14 @@ const usuarios = [
   { id: 12, username: "Marcos Oliveira", email: "marcos@email.com", phone: "21999990012", profile: "ADOTANTE", status: "INATIVO" },
 ];
 
-const colunas = [
-  { key: "username", label: "Nome" },
-  { key: "email", label: "E-mail" },
-  { key: "phone", label: "Telefone" },
-  { key: "profile", label: "Perfil" },
-  { key: "status", label: "Status" },
+type Usuario = typeof usuarios[number];
+
+const colunas: Coluna<Usuario>[] = [
+  { chave: "username", titulo: "Nome", render: (usuario) => usuario.username },
+  { chave: "email", titulo: "E-mail", render: (usuario) => usuario.email },
+  { chave: "phone", titulo: "Telefone", render: (usuario) => usuario.phone },
+  { chave: "profile", titulo: "Perfil", render: (usuario) => usuario.profile },
+  { chave: "status", titulo: "Status", render: (usuario) => usuario.status },
 ];
 
 export default function TesteDataTablePage() {
@@ -38,9 +41,11 @@ export default function TesteDataTablePage() {
         </div>
 
         <DataTable
-          data={usuarios}
-          columns={colunas}
-          searchKeys={["username", "email"]}
+          dados={usuarios}
+          colunas={colunas}
+          getKey={(usuario) => usuario.id}
+          getSearchText={(usuario) => `${usuario.username} ${usuario.email}`}
+          carregando={false}
         />
       </div>
     </main>

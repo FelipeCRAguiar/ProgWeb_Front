@@ -1,128 +1,83 @@
-
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, type ReactNode } from "react";
 
-interface DataTableProps {
-  data: Record<string, any>[];
-  columns: {
-    key: string;
-    label: string;
-  }[];
-  searchKeys: string[];
-  pageSize?: number;
+export interface Coluna<T> {
+    chave: string;
+    titulo: string;
+    render: (item: T) => ReactNode;
 }
 
-export default function DataTable({
-  data,
-  columns,
-  searchKeys,
-  pageSize = 10,
-}: DataTableProps) {
-  const [search, setSearch] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+interface DataTableProps<T> {
+    dados: T[];
+    colunas: Coluna<T>[];
+    getKey: (item: T) => string | number;
+    getSearchText: (item: T) => string;
+    carregando: boolean;
+    erro?: string;
+}
 
-  const filteredData = useMemo(() => {
-    return data.filter((item) =>
-      searchKeys.some((key) =>
-        String(item[key] ?? "")
-          .toLowerCase()
-          .includes(search.toLowerCase())
-      )
+function normalizar(texto: string) {
+    return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+
+export function DataTable<T>({ dados, colunas, getKey, getSearchText, carregando, erro }: DataTableProps<T>) {
+    const [busca, setBusca] = useState("");
+    const [pagina, setPagina] = useState(1);
+    const [porPagina, setPorPagina] = useState(5);
+
+    const filtrados = dados.filter((item) => normalizar(getSearchText(item)).includes(normalizar(busca)));
+    const total = filtrados.length;
+    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
+    const paginaAtual = Math.min(pagina, totalPaginas);
+    const inicio = (paginaAtual - 1) * porPagina;
+    const visiveis = filtrados.slice(inicio, inicio + porPagina);
+    const botao = "rounded-lg border border-border-strong bg-paper px-3 py-2 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed";
+
+    return (
+        <section aria-label="Tabela de solicitações" className="space-y-4 rounded-xl border border-border bg-paper p-4 shadow-sm">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+                <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
+                    Buscar
+                    <input type="search" value={busca} onChange={(e) => { setBusca(e.target.value); setPagina(1); }}
+                        placeholder="Buscar por solicitação, status ou identificação"
+                        className="w-full max-w-md rounded-lg border border-border-strong px-3 py-2 text-text" />
+                </label>
+                <label className="flex flex-col gap-1 text-sm font-medium">
+                    Registros por página
+                    <select value={porPagina} onChange={(e) => { setPorPagina(Number(e.target.value)); setPagina(1); }}
+                        className="rounded-lg border border-border-strong bg-paper px-3 py-2">
+                        {[5, 10, 20].map((n) => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                </label>
+            </div>
+            {carregando ? <p role="status" className="p-8 text-center text-text-muted">Carregando solicitações...</p> :
+                erro ? <p role="alert" className="rounded-lg bg-red-50 p-4 text-red-800">{erro}</p> :
+                    total === 0 ? <p className="p-8 text-center text-text-muted">
+                        {busca.trim() ? "Nenhum resultado para a busca." : "Nenhuma solicitação encontrada."}
+                    </p> :
+                        <>
+                            <div className="overflow-x-auto rounded-lg border border-border">
+                                <table className="w-full min-w-[560px] text-left text-sm">
+                                    <thead className="bg-brand-soft text-text"><tr>
+                                        {colunas.map((coluna) => <th key={coluna.chave} scope="col" className="p-4">{coluna.titulo}</th>)}
+                                    </tr></thead>
+                                    <tbody>
+                                        {visiveis.map((item) => <tr key={getKey(item)} className="border-t border-border align-top">
+                                            {colunas.map((coluna) => <td key={coluna.chave} className="p-4">{coluna.render(item)}</td>)}
+                                        </tr>)}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <p className="text-sm text-text-muted" aria-live="polite">Mostrando {inicio + 1}–{inicio + visiveis.length} de {total}</p>
+                                <div className="flex items-center gap-2">
+                                    <button type="button" className={botao} disabled={paginaAtual === 1} onClick={() => setPagina(paginaAtual - 1)}>Anterior</button>
+                                    <span className="text-sm">Página {paginaAtual} de {totalPaginas}</span>
+                                    <button type="button" className={botao} disabled={paginaAtual === totalPaginas} onClick={() => setPagina(paginaAtual + 1)}>Próxima</button>
+                                </div>
+                            </div>
+                        </>}
+        </section>
     );
-  }, [data, search, searchKeys]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredData.length / pageSize));
-
-  const currentData = filteredData.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  );
-
-  function handleSearch(value: string) {
-    setSearch(value);
-    setCurrentPage(1);
-  }
-
-  return (
-    <div className="w-full space-y-4">
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => handleSearch(e.target.value)}
-        placeholder="Buscar..."
-        className="w-full rounded-lg border border-[#E2D9FC] bg-white px-4 py-3 text-sm text-[#220A42] outline-none focus:border-[#7C3AED]"
-      />
-
-      <div className="overflow-x-auto rounded-xl border border-[#E2D9FC]">
-        <table className="w-full min-w-[600px] text-left text-sm">
-          <thead className="bg-[#F5F2FF] text-[#220A42]">
-            <tr>
-              {columns.map((column) => (
-                <th key={column.key} className="px-5 py-4 font-semibold">
-                  {column.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody>
-            {currentData.length > 0 ? (
-              currentData.map((item, index) => (
-                <tr
-                  key={item.id ?? index}
-                  className="border-t border-[#E2D9FC] text-[#5B4880]"
-                >
-                  {columns.map((column) => (
-                    <td key={column.key} className="px-5 py-4">
-                      {item[column.key] ?? "—"}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className="px-5 py-8 text-center text-[#5B4880]"
-                >
-                  Nenhum resultado encontrado.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-        <p className="text-sm text-[#5B4880]">
-          {filteredData.length} resultado(s)
-        </p>
-
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-            disabled={currentPage === 1}
-            className="rounded-lg border border-[#E2D9FC] px-4 py-2 text-sm text-[#220A42] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Anterior
-          </button>
-
-          <span className="text-sm text-[#5B4880]">
-            Página {currentPage} de {totalPages}
-          </span>
-
-          <button
-            onClick={() =>
-              setCurrentPage((page) => Math.min(totalPages, page + 1))
-            }
-            disabled={currentPage === totalPages}
-            className="rounded-lg border border-[#E2D9FC] px-4 py-2 text-sm text-[#220A42] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Próxima
-          </button>
-        </div>
-      </div>
-    </div>
-  );
 }
