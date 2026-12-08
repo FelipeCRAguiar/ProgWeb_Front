@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "./globals.css";
@@ -20,7 +21,8 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: "Amigos do bem",
-  description: "Site para adoções, visitas, doações e gestão do abrigo Amigos do bem.",
+  description:
+    "Site para adoções, visitas, doações e gestão do abrigo Amigos do bem.",
 };
 
 export default async function RootLayout({
@@ -36,7 +38,7 @@ export default async function RootLayout({
         <AuthProvider>
           <Navbar />
           {children}
-          <Footer info={footerInfo}/>
+          <Footer info={footerInfo} />
         </AuthProvider>
       </body>
     </html>

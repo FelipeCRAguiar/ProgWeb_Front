@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -47,7 +48,6 @@
   --color-background: var(--color-background);
 }
 
-/* aplica o tom lilás claro no fundo e a cor nos textos */
 @layer base {
   html,
   body {
@@ -67,16 +67,20 @@
     font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   }
 }
+
 @layer utilities {
+  .bg-parte1-petnagens {
+    background-image: radial-gradient(circle at center, #2A095A 0%, #1B033C 100%);
+  }
+
   .bg-inicio {
     background-image: radial-gradient(circle at top, #3B1678 0%, #1B033C 65%, #110126 100%);
   }
+
   .bg-footer {
     background-color: #110126;
   }
 }
-
-
 
 @layer components {
   .nav-glass {
