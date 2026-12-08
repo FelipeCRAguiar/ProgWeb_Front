@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import {AnimatePresence, motion} from "framer-motion";
-import {Petnagem} from "@/data/Petnagem";
+import {Petnagem} from "@/services/PetnagemService";
 import PetnagemDetails from "./PetnagemDetails";
 import PetPicture from "./PetPicture";
 
@@ -73,7 +73,7 @@ export default function PetnagemCarousel({petnagens, activeSlug}: IProps){
     (initialIndex>=0 ? initialIndex : 0)-1
   );
   const [visibleItems, setVisibleItems]= useState<Petnagem[]>([]);
-  const [startInteractionPosition, setStartInteractionPosition]= useState<number | null>(null);
+  const [startInteractionPosition, setStartInteractionPosition]=useState<number | null>(null);
   useEffect(()=>{
     Object.values(bgByCapeColor).forEach((src)=>{
       const img= new window.Image();

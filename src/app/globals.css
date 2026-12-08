@@ -23,10 +23,9 @@
 }
 
 @theme inline {
-  
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  
+
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
   --color-link: var(--color-link);
@@ -47,17 +46,20 @@
   --color-focus: var(--color-focus);
   --color-background: var(--color-background);
 }
-/*aplica o tom lilas claro no fundo e a cor nos textos*/
+
+/* aplica o tom lilás claro no fundo e a cor nos textos */
 @layer base {
   html,
   body {
     @apply bg-background text-text;
   }
-  /*evita que o rodape suba*/
+
+  /* evita que o rodapé suba */
   body {
-    @apply min-h-screen;
+    @apply min-h-screen w-full overflow-x-clip;
   }
-  /*os títulos terão a fonte outfit*/
+
+  /* os títulos terão a fonte outfit */
   h1,
   h2,
   h3,
@@ -66,7 +68,32 @@
   }
 }
 @layer utilities {
-  .bg-parte1-petnagens {
-    background-image: radial-gradient(circle at center, #2A095A 0%, #1B033C 100%);
+  .bg-inicio {
+    background-image: radial-gradient(circle at top, #3B1678 0%, #1B033C 65%, #110126 100%);
   }
+  .bg-footer {
+    background-color: #110126;
+  }
+}
+
+
+
+@layer components {
+  .nav-glass {
+    @apply border border-border/60 bg-brand-soft/90 text-[#8B4BF5] shadow-lg backdrop-blur-md;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-glass-light {
+  color: #8B4BF5;
+  background-color: rgba(248, 245, 255, 0.95);
+  border-color: rgba(196, 167, 231, 0.6);
+}
+
+body:has([data-hide-footer]) footer {
+  display: none;
 }

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import axios from "axios";
-import { AuthForm } from "../components/AuthForm";
-import { FieldConfig } from "../components/FormBuilder";
-import { useAuth } from "../contexts/AuthContext";
+import { AuthForm } from "@/components/AuthForm";
+import { FieldConfig } from "@/components/FormBuilder";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function RegisterPage() {
   const { signUp } = useAuth();
@@ -13,7 +13,7 @@ export default function RegisterPage() {
 
   const camposCadastro: FieldConfig[] = [
     {
-      name: "name",
+      name: "nome",
       label: "Nome Completo",
       type: "text",
       placeholder: "Seu nome",
@@ -27,12 +27,34 @@ export default function RegisterPage() {
       required: true,
     },
     {
-      name: "password",
+      name: "senha",
       label: "Senha",
       type: "password",
       placeholder: "Mínimo 6 caracteres",
       required: true,
       minLength: 6,
+    },
+    {
+      name: "cpf",
+      label: "CPF",
+      type: "text",
+      placeholder: "000.000.000-00",
+      required: true,
+      minLength: 11,
+    },
+    {
+      name: "telefone",
+      label: "Telefone (opcional)",
+      type: "tel",
+      placeholder: "(00) 00000-0000",
+      required: false,
+      minLength: 10,
+    },
+    {
+      name: "dataNascimento",
+      label: "Data de Nascimento",
+      type: "date",
+      required: true,
     },
   ];
 
@@ -41,10 +63,15 @@ export default function RegisterPage() {
     setApiError(null);
 
     try {
+      const telefone = dados.telefone?.trim();
+
       await signUp({
-        name: dados.name,
-        email: dados.email,
-        password: dados.password,
+        nome: dados.nome.trim(),
+        email: dados.email.trim(),
+        senha: dados.senha,
+        cpf: dados.cpf.trim(),
+        ...(telefone ? { telefone } : {}),
+        dataNascimento: dados.dataNascimento,
       });
     } catch (error) {
       if (axios.isAxiosError(error)) {

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import axios from "axios";
-import { AuthForm } from "../components/AuthForm";
-import { FieldConfig } from "../components/FormBuilder";
-import { useAuth } from "../contexts/AuthContext";
+import { AuthForm } from "@/components/AuthForm";
+import { FieldConfig } from "@/components/FormBuilder";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function LoginPage() {
   const { signIn } = useAuth();
@@ -20,11 +20,12 @@ export default function LoginPage() {
       required: true,
     },
     {
-      name: "password",
+      name: "senha",
       label: "Senha",
       type: "password",
       placeholder: "Digite sua senha",
       required: true,
+      minLength: 6,
     },
   ];
 
@@ -33,7 +34,7 @@ export default function LoginPage() {
     setApiError(null);
 
     try {
-      await signIn({ email: dados.email, password: dados.password });
+      await signIn({ email: dados.email.trim(), senha: dados.senha });
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const mensagem =

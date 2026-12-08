@@ -1,6 +1,6 @@
 import {notFound} from "next/navigation";
 import PetnagemCarousel from "@/components/PetnagemCarousel";
-import {fetchPetnagensFromApi} from "@/data/Petnagem";
+import {fetchPetnagensFromApi} from "@/services/PetnagemService";
 
 interface PageProps{
   params: Promise<{slug: string}>;
